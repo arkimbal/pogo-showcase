@@ -7,10 +7,7 @@
 <p align="center"><b>A 12-week vertical jump and dunk program for iPhone.</b></p>
 
 <p align="center">
-  <a href="https://apps.apple.com/us/app/pogo-jump-higher/id6759513760">App Store</a> ·
-  <a href="https://pogoapp.app/">Website</a> ·
-  <a href="https://www.tiktok.com/@pogo_app">TikTok</a> ·
-  <a href="https://www.instagram.com/pogo_app">Instagram</a>
+  <a href="https://apps.apple.com/us/app/pogo-jump-higher/id6759513760">App Store</a>
 </p>
 
 ![POGO screens](screenshots/v31-strip.jpg)
@@ -84,7 +81,6 @@ flowchart LR
 | Crash reporting | Sentry |
 | Analytics | PostHog |
 | Scheduled jobs | GitHub Actions |
-| Website | pogoapp.app |
 
 ## How it was built
 
