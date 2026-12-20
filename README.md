@@ -4,7 +4,7 @@
 
 <h1 align="center">POGO: Jump Higher</h1>
 
-<p align="center"><b>Vertical jump and dunk training for athletes and coaches, on iPhone.</b></p>
+<p align="center"><b>A 12-week vertical jump and dunk program for iPhone.</b></p>
 
 <p align="center">
   <a href="https://apps.apple.com/us/app/pogo-jump-higher/id6759513760">App Store</a> ·
@@ -21,44 +21,32 @@
 
 ## The problem
 
-Most athletes who want to dunk train their vertical with random YouTube workouts and no plan. They don't know what to do this week, whether it's working, or when to push and when to rest. Coaches have the opposite problem: a whole roster to test, track and program for, usually in spreadsheets.
+Most athletes who want to dunk train their vertical with random YouTube workouts and no plan. They don't know what to do this week, whether it's working, or when to push and when to rest.
 
 ## What POGO does
 
 POGO is a live iOS app on the App Store, in the Health & Fitness category.
 
-**For athletes**
-
-- **A 12-week, three-phase program.** Force Foundation (weeks 1 to 4), Elastic Power (weeks 5 to 8) and Game Peak (weeks 9 to 12), with each day's workout laid out.
-- **Guided workouts.** Rest timers, set logging, an exercise library with technique notes, and a weekly streak.
-- **Sparky, an AI jump coach.** Ask about technique, soreness, recovery or what to focus on this week, and get answers grounded in where you are in the program.
+- **A 12-week, three-phase program.** Force Foundation (weeks 1 to 4), Elastic Power (weeks 5 to 8) and Game Peak (weeks 9 to 12), built around your equipment and experience, with every session laid out.
+- **One set at a time in the gym.** A big rep counter, your weight from last time, one Done button, and a rest timer that starts on its own.
+- **Test your jump in seconds.** Log your standing or running vertical on a half-inch dial that tells you when you beat your best.
+- **See how close you are to the rim.** The Today screen shows your vertical, the inches you've gained since you started, and how far you are from your dunk goal.
+- **Sparky, an AI jump coach.** Ask about technique, soreness, recovery or what to train today, and get answers based on your own numbers and recent workouts.
 - **AI workout builder.** Describe the session you want ("build me a 20-minute workout") and get one that fits your phase.
-- **Progress tracking.** Running and standing vertical, broad jump, 40-yard dash, weight and custom metrics, charted over time against your goal.
 
-**For coaches**
-
-- Team invite codes and roster management
-- Batch metric entry on testing day, plus custom team metrics
-- Team averages, an A to F skills matrix and live leaderboards
-- Assigning workouts to individual athletes, and head-to-head athlete comparisons
-
-Free to start, with Pro and Coach subscriptions inside the app.
+Week 1 and core tracking are free. POGO Pro ($4.99 a month, or $39.99 a year with a 7-day free trial) unlocks the full 12 weeks, unlimited Sparky and the workout builder.
 
 ## Screens
 
 <p>
-  <img src="screenshots/01.jpg" width="19%" alt="Dunk-ready plan">
-  <img src="screenshots/02.jpg" width="19%" alt="Three phases, one goal">
-  <img src="screenshots/03.jpg" width="19%" alt="Custom workouts">
-  <img src="screenshots/04.jpg" width="19%" alt="AI coach Sparky">
-  <img src="screenshots/05.jpg" width="19%" alt="Visualize your progress">
+  <img src="screenshots/01.jpg" width="32%" alt="Watch your vertical climb">
+  <img src="screenshots/02.jpg" width="32%" alt="One set at a time">
+  <img src="screenshots/03.jpg" width="32%" alt="Test your jump in seconds">
 </p>
 <p>
-  <img src="screenshots/06.jpg" width="19%" alt="Track every inch">
-  <img src="screenshots/07.jpg" width="19%" alt="Smarter training">
-  <img src="screenshots/08.jpg" width="19%" alt="Manage athletes">
-  <img src="screenshots/09.jpg" width="19%" alt="Watch your team progress">
-  <img src="screenshots/10.jpg" width="19%" alt="Team leaderboards">
+  <img src="screenshots/04.jpg" width="32%" alt="A 12-week plan built for you">
+  <img src="screenshots/05.jpg" width="32%" alt="Nothing to figure out">
+  <img src="screenshots/06.jpg" width="32%" alt="Ask a jump coach anytime">
 </p>
 
 ## Architecture
@@ -66,7 +54,6 @@ Free to start, with Pro and Coach subscriptions inside the app.
 ```mermaid
 flowchart LR
   Athlete([Athlete<br/>iPhone]) --> App
-  Coach([Coach<br/>iPhone]) --> App
 
   App[POGO iOS app<br/>Expo / React Native] --> DB[(Supabase<br/>Postgres, Auth)]
   App --> Fn[Supabase Edge Functions]
@@ -79,11 +66,11 @@ flowchart LR
   App -.-> PostHog[PostHog<br/>product analytics]
 ```
 
-- **One iPhone app** for both athletes and coaches, with Sign in with Apple.
-- **AI runs on the server, not the phone.** Sparky and the workout builder call Claude through Supabase Edge Functions, so no AI keys ship in the app.
+- **One iPhone app**, with Sign in with Apple, that fits every iPhone from SE to Pro Max.
+- **AI runs on the server, not the phone.** Sparky and the workout builder call Claude through Supabase Edge Functions, so no AI keys ship in the app. The server also enforces the free plan's limits (5 Sparky messages, workout builder for Pro), so they can't be bypassed from the phone.
 - **Subscriptions** go through the App Store with RevenueCat, and a server function keeps each account's plan in sync.
 - **Daily push notifications** are sent by a scheduled job, timed for the morning.
-- **Coach and team data** is shared through invite codes, with access policies in the database deciding who can see what.
+- **Access policies in the database** make sure each athlete can only read and write their own data.
 - **Works offline**: workouts save on the device and sync when the phone is back online.
 
 ## Stack
@@ -103,16 +90,16 @@ flowchart LR
 
 I'm not a programmer. I designed and shipped POGO by working with AI coding tools, and I'd rather say that plainly.
 
-My part was the product: the 12-week training method, what an athlete sees each day, what Sparky should and shouldn't say, the coach features, pricing, App Store listing and marketing. AI tools wrote the code under my direction, and I tested every build on my own phone.
+My part was the product: the 12-week training method, what an athlete sees each day, what Sparky should and shouldn't say, pricing, App Store listing and marketing. AI tools wrote the code under my direction, and I tested every build on my own phone.
 
-Along the way I took it through the full App Store process: TestFlight builds, App Review, privacy labels, subscriptions and in-app purchases, and regular updates since launch (now on version 3.0).
+Along the way I took it through the full App Store process: TestFlight builds, App Review, privacy labels, subscriptions and in-app purchases, and regular updates since launch (now on version 3.1).
 
 **By the numbers**
 
 - Live on the App Store for iPhone
-- On version 3.0, with a redesigned home screen, faster onboarding and offline saving in the latest update
-- 30+ app screens, 7 server functions and 69 database migrations
-- Athlete and coach experiences in a single app
+- On version 3.1: a calm dark redesign, one-set-at-a-time workouts, a half-inch jump dial, an inches-gained line on Today, and a rating prompt that only appears after a new best jump
+- Kept simple: coach mode was removed so every screen serves the athlete trying to dunk
+- Prices kept low on purpose: $4.99 a month or $39.99 a year
 
 ---
 
