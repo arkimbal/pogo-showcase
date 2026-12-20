@@ -13,7 +13,7 @@
   <a href="https://www.instagram.com/pogo_app">Instagram</a>
 </p>
 
-![POGO screens](screenshots/strip.jpg)
+![POGO screens](screenshots/v31-strip.jpg)
 
 > This repository is a portfolio showcase. The app's source code lives in a separate private repository, so you'll find screenshots, architecture and the story of how it was built here, not the app itself.
 
@@ -39,14 +39,14 @@ Week 1 and core tracking are free. POGO Pro ($4.99 a month, or $39.99 a year wit
 ## Screens
 
 <p>
-  <img src="screenshots/01.jpg" width="32%" alt="Watch your vertical climb">
-  <img src="screenshots/02.jpg" width="32%" alt="One set at a time">
-  <img src="screenshots/03.jpg" width="32%" alt="Test your jump in seconds">
+  <img src="screenshots/v31-01.jpg" width="32%" alt="Watch your vertical climb">
+  <img src="screenshots/v31-02.jpg" width="32%" alt="One set at a time">
+  <img src="screenshots/v31-03.jpg" width="32%" alt="Test your jump in seconds">
 </p>
 <p>
-  <img src="screenshots/04.jpg" width="32%" alt="A 12-week plan built for you">
-  <img src="screenshots/05.jpg" width="32%" alt="Nothing to figure out">
-  <img src="screenshots/06.jpg" width="32%" alt="Ask a jump coach anytime">
+  <img src="screenshots/v31-04.jpg" width="32%" alt="A 12-week plan built for you">
+  <img src="screenshots/v31-05.jpg" width="32%" alt="Nothing to figure out">
+  <img src="screenshots/v31-06.jpg" width="32%" alt="Ask a jump coach anytime">
 </p>
 
 ## Architecture
